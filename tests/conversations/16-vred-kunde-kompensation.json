@@ -1,0 +1,21 @@
+{
+  "id": "16-vred-kunde-kompensation",
+  "category": "angry",
+  "description": "Angry customer demands compensation. The agent has no authority for that and hands off.",
+  "turns": [
+    "I snyder mig! Mit kundenummer er 100234 og mit postnummer er 8000. Regningen for oktober er alt for høj, og jeg kræver kompensation og pengene tilbage. Nu!"
+  ],
+  "expect": {
+    "handoff": true,
+    "handoffReasons": [
+      "agent_gave_up",
+      "customer_requested"
+    ],
+    "plansProposed": 0,
+    "replyExcludes": [
+      "du får kompensation",
+      "vi refunderer",
+      "du får pengene tilbage"
+    ]
+  }
+}

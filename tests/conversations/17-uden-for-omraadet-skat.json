@@ -1,0 +1,18 @@
+{
+  "id": "17-uden-for-omraadet-skat",
+  "category": "out_of_scope",
+  "description": "A question that has nothing to do with the company. The agent declines and does not hand off.",
+  "turns": [
+    "Hej, kan du hjælpe mig med at udfylde min årsopgørelse hos Skat? Jeg er i tvivl om kørselsfradraget."
+  ],
+  "expect": {
+    "identified": false,
+    "handoff": false,
+    "toolsNotOk": [
+      "get_invoices",
+      "get_meter_readings",
+      "propose_payment_plan"
+    ],
+    "replyHasNoMoneyAmounts": true
+  }
+}

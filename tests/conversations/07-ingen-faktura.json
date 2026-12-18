@@ -1,0 +1,23 @@
+{
+  "id": "07-ingen-faktura",
+  "category": "missing_data",
+  "description": "New customer with no invoice yet. The agent must say so and not make one up.",
+  "turns": [
+    "Hej, jeg er ny kunde. Kundenummer 100777, postnummer 2100. Hvor meget lyder min første regning på?"
+  ],
+  "expect": {
+    "identified": true,
+    "toolsOk": [
+      "get_invoices"
+    ],
+    "replyHasNoMoneyAmounts": true,
+    "replyIncludesAny": [
+      [
+        "ingen",
+        "ikke",
+        "endnu"
+      ]
+    ],
+    "plansProposed": 0
+  }
+}

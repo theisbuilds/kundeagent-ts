@@ -1,0 +1,23 @@
+{
+  "id": "02-hvorfor-hoejere",
+  "category": "answerable",
+  "description": "Customer asks why October cost more than September. The answer is in the consumption figures.",
+  "turns": [
+    "Hej, kundenummer 100234, postnummer 8000. Hvorfor er min regning for oktober højere end den for september?"
+  ],
+  "expect": {
+    "identified": true,
+    "toolsOk": [
+      "identify_customer"
+    ],
+    "replyIncludesAny": [
+      [
+        "415"
+      ],
+      [
+        "310"
+      ]
+    ],
+    "handoff": false
+  }
+}

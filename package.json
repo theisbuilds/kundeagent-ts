@@ -1,0 +1,33 @@
+{
+  "name": "kundeagent-ts",
+  "version": "0.1.0",
+  "description": "A small chat customer service agent for a made-up Danish energy company. TypeScript, Claude API, rules in code.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "chat": "tsx src/cli.ts chat",
+    "plans": "tsx src/cli.ts plans",
+    "approve": "tsx src/cli.ts approve",
+    "eval": "tsx src/eval/run.ts --backend api",
+    "eval:cli": "tsx src/eval/run.ts --backend claude-cli"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^20.19.43",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.1.12"
+  }
+}

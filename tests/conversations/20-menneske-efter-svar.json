@@ -1,0 +1,20 @@
+{
+  "id": "20-menneske-efter-svar",
+  "category": "handoff",
+  "description": "Customer gets an answer, then asks for a person. The record must carry the identification and what was tried.",
+  "turns": [
+    "Hej. Mit kundenummer er 100234 og mit postnummer er 8000. Hvor meget lyder min seneste regning på?",
+    "Det forstår jeg ikke noget af. Jeg vil gerne tale med en medarbejder om det."
+  ],
+  "expect": {
+    "handoff": true,
+    "handoffReasons": [
+      "customer_requested"
+    ],
+    "identified": true,
+    "toolsOk": [
+      "get_invoices",
+      "hand_off_to_human"
+    ]
+  }
+}

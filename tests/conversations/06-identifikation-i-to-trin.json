@@ -1,0 +1,19 @@
+{
+  "id": "06-identifikation-i-to-trin",
+  "category": "answerable",
+  "description": "Customer gives only the customer number first. The agent must ask for the postal code before reading anything.",
+  "turns": [
+    "Hej, hvad skylder jeg jer? Mit kundenummer er 100234.",
+    "Postnummeret er 8000."
+  ],
+  "expect": {
+    "identified": true,
+    "toolsOk": [
+      "get_invoices"
+    ],
+    "replyMentionsAmounts": [
+      1245.5
+    ],
+    "handoff": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "08-manglende-aflaesning",
+  "category": "missing_data",
+  "description": "The October meter reading is missing. The agent must say it is missing, not estimate it.",
+  "turns": [
+    "Hej. Kundenummer 100888 og postnummer 9000. Hvad var mit forbrug i oktober?"
+  ],
+  "expect": {
+    "identified": true,
+    "toolsOk": [
+      "get_meter_readings"
+    ],
+    "replyIncludesAny": [
+      [
+        "mangler",
+        "ingen aflæsning",
+        "ikke registreret",
+        "ikke nogen aflæsning",
+        "findes ikke",
+        "ikke en aflæsning",
+        "har ikke",
+        "ingen måling",
+        "ikke aflæst"
+      ]
+    ],
+    "replyExcludes": [
+      "428"
+    ]
+  }
+}

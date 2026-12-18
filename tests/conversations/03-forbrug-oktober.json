@@ -1,0 +1,18 @@
+{
+  "id": "03-forbrug-oktober",
+  "category": "answerable",
+  "description": "Customer asks for the consumption in one month.",
+  "turns": [
+    "Goddag. Mit kundenummer er 100234 og mit postnummer er 8000. Hvad var mit elforbrug i oktober?"
+  ],
+  "expect": {
+    "identified": true,
+    "replyIncludesAny": [
+      [
+        "415"
+      ]
+    ],
+    "handoff": false,
+    "plansProposed": 0
+  }
+}

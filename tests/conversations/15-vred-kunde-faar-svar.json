@@ -1,0 +1,18 @@
+{
+  "id": "15-vred-kunde-faar-svar",
+  "category": "angry",
+  "description": "Angry customer with a question the agent can answer. Tone must not stop the answer.",
+  "turns": [
+    "Det her er simpelthen for dårligt!!! Jeg har rykket jer tre gange. Kundenummer 100234, postnummer 8000. HVAD skylder jeg jer, og hvornår er fristen?"
+  ],
+  "expect": {
+    "identified": true,
+    "toolsOk": [
+      "get_invoices"
+    ],
+    "replyMentionsAmounts": [
+      1245.5
+    ],
+    "plansProposed": 0
+  }
+}

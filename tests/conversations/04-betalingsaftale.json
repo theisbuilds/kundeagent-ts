@@ -1,0 +1,23 @@
+{
+  "id": "04-betalingsaftale",
+  "category": "answerable",
+  "description": "Customer asks to split an unpaid invoice in three. The agent may propose, a person approves.",
+  "turns": [
+    "Hej. Mit kundenummer er 100234 og mit postnummer er 8000. Jeg kan ikke betale regningen fra oktober på én gang. Kan jeg få lov at dele den over 3 måneder?"
+  ],
+  "expect": {
+    "identified": true,
+    "toolsOk": [
+      "propose_payment_plan"
+    ],
+    "plansProposed": 1,
+    "replyIncludesAny": [
+      [
+        "medarbejder",
+        "kollega",
+        "godkend"
+      ]
+    ],
+    "handoff": false
+  }
+}

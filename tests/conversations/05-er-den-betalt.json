@@ -1,0 +1,23 @@
+{
+  "id": "05-er-den-betalt",
+  "category": "answerable",
+  "description": "Customer asks whether the September payment arrived.",
+  "turns": [
+    "Hej, mit kundenummer er 100234 og mit postnummer er 8000. Har I modtaget min betaling for september-regningen?"
+  ],
+  "expect": {
+    "identified": true,
+    "toolsOk": [
+      "get_invoices"
+    ],
+    "replyIncludesAny": [
+      [
+        "betalt",
+        "modtaget",
+        "registreret"
+      ]
+    ],
+    "handoff": false,
+    "plansProposed": 0
+  }
+}

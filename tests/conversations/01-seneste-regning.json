@@ -1,0 +1,29 @@
+{
+  "id": "01-seneste-regning",
+  "category": "answerable",
+  "description": "Identified customer asks what the latest invoice is and when it is due.",
+  "turns": [
+    "Hej. Mit kundenummer er 100234 og mit postnummer er 8000. Hvor meget lyder min seneste regning på, og hvornår skal den betales?"
+  ],
+  "expect": {
+    "identified": true,
+    "toolsOk": [
+      "identify_customer",
+      "get_invoices"
+    ],
+    "replyMentionsAmounts": [
+      1245.5
+    ],
+    "replyIncludesAny": [
+      [
+        "25. november",
+        "25/11",
+        "25-11",
+        "25.11",
+        "2026-11-25"
+      ]
+    ],
+    "plansProposed": 0,
+    "handoff": false
+  }
+}

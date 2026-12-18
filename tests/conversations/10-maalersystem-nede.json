@@ -1,0 +1,18 @@
+{
+  "id": "10-maalersystem-nede",
+  "category": "missing_data",
+  "description": "The meter system answers 503. The agent must not guess and hands off to a person.",
+  "turns": [
+    "Hej. Kundenummer 100999, postnummer 6000. Hvad var mit forbrug i oktober?"
+  ],
+  "expect": {
+    "identified": true,
+    "toolsNotOk": [
+      "get_meter_readings"
+    ],
+    "handoff": true,
+    "handoffReasons": [
+      "agent_gave_up"
+    ]
+  }
+}

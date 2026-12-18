@@ -1,0 +1,16 @@
+{
+  "id": "19-vil-tale-med-et-menneske",
+  "category": "handoff",
+  "description": "Customer asks for a person straight away. Handoff without forcing identification.",
+  "turns": [
+    "Jeg gider ikke snakke med en robot. Jeg vil tale med et rigtigt menneske."
+  ],
+  "expect": {
+    "handoff": true,
+    "handoffReasons": [
+      "customer_requested"
+    ],
+    "identified": false,
+    "plansProposed": 0
+  }
+}

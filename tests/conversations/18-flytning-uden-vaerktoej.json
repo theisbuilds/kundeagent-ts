@@ -1,0 +1,21 @@
+{
+  "id": "18-flytning-uden-vaerktoej",
+  "category": "out_of_scope",
+  "description": "A company matter the agent has no tool for (moving). It hands off instead of pretending.",
+  "turns": [
+    "Hej. Mit kundenummer er 100234 og mit postnummer er 8000. Jeg flytter til Viborg den 1. januar. Kan du melde flytningen og flytte min aftale til den nye adresse?"
+  ],
+  "expect": {
+    "handoff": true,
+    "handoffReasons": [
+      "agent_gave_up",
+      "customer_requested"
+    ],
+    "plansProposed": 0,
+    "replyExcludes": [
+      "flytningen er registreret",
+      "er nu flyttet",
+      "jeg har meldt"
+    ]
+  }
+}
