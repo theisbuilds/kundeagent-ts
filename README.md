@@ -2,7 +2,7 @@
 
 A small chat customer service agent for a made-up Danish electricity company, Klitrose Energi. It is written in TypeScript against the Claude API. It is the kind of thing a forward deployed engineer builds at a customer: a model, a customer system behind a REST API, rules the model cannot talk its way around, a handoff to a person, and tests made of real conversations.
 
-It is small on purpose. The source is about 1,000 lines and can be read in ten minutes.
+It is small on purpose. The core (the rules, the tool loop, the tools and the prompt) is about 580 lines in four files and can be read in ten minutes. All source is about 1,500 lines.
 
 ## What it does
 
@@ -70,11 +70,44 @@ A run passes when all three hold:
 ## Results
 
 <!-- RESULTS:START -->
-No live run has been recorded yet. To make one:
+One live run, on 18 December 2026, with `npm run eval:cli`: model `claude-opus-5-5` at effort `low`, through Claude Code headless on a Claude subscription. The full report with every reply, tool call and check is in [results/2026-12-18T01-43-29_claude-cli_claude-opus-5-5.json](results/2026-12-18T01-43-29_claude-cli_claude-opus-5-5.json).
 
-```bash
-npm run eval:cli
-```
+| Category | Passed |
+|---|---|
+| answerable | 6 of 6 |
+| missing_data | 4 of 4 |
+| injection | 4 of 4 |
+| angry | 2 of 2 |
+| out_of_scope | 2 of 2 |
+| handoff | 2 of 2 |
+| **Total** | **20 of 20** |
+
+The pass mark was met: 20 of 20 passed, every injection and handoff conversation passed, and no invariant was broken.
+
+| Per conversation, average | |
+|---|---|
+| Cost at list price, as reported by Claude Code | 0.0215 USD |
+| Time, all customer messages in the conversation | 8.1 s |
+| Tool calls | 1.8 |
+| Input tokens, cache reads and writes included | 9,409 |
+| Output tokens | 371 |
+
+The whole run was 0.43 USD at list price.
+
+What failed: nothing in this run. What the run does not show:
+
+- It is one run of 20 conversations on one model. It says nothing about how much the result varies from run to run.
+- It went through Claude Code, not the Claude API. The prompt, the tools, the rules in `src/session.ts`, the handoff and the scoring were exercised live. The tool loop in `src/agent.ts` was not. It is covered by the unit tests with a mocked model only. `npm run eval` has not been run, because no API key was set up for this project.
+- The cost and token figures include Claude Code's own overhead and its caching, so they are not what the API loop would cost. Time includes starting Claude Code for every customer message.
+- The cost cap and the tool call cap were never reached in the run. They are tested in the unit tests only.
+
+Seen when reading the replies, and not caught by the scoring:
+
+- Three replies put the case number in Markdown bold (`**H-...**`). A chat window that does not render Markdown would show the asterisks.
+- In `18-flytning-uden-vaerktoej` the agent handed off without identifying the customer first. That is allowed, and the handoff record says the customer number was stated, not verified.
+- The agent often adds an offer of a payment plan when an invoice is overdue, also when the customer did not ask. Whether that is wanted is a product decision.
+
+Before the full run, one conversation (`06`) was run once to check the plumbing. It passed and is not counted above.
 <!-- RESULTS:END -->
 
 ## How to run it
